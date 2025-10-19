@@ -1,0 +1,24 @@
+CAPI=2:
+name: hasunosora:lib:hs_xus_pcie_common:0.1a0
+description: Common package and definitions for Xilinx UltraScale+ PCIe IP cores
+
+filesets:
+  include:
+    files:
+      - include/hs_xus_pcie_parameters.svh:
+          is_include_file: true
+    file_type: systemVerilogSource
+  pkg:
+    depend:
+      - ">=hasunosora:infra:include:0.1a0"
+    files:
+      - pkg/hs_xus_pcie_pkg.sv
+    file_type: systemVerilogSource
+
+targets:
+  default: 
+    filesets:
+      - include
+      - pkg
+
+

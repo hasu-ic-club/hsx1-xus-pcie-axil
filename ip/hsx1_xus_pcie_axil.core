@@ -1,0 +1,79 @@
+CAPI=2:
+name: hasunosora:pcie_ip:hsx1_xus_pcie_axil:0.1a0
+description: PCIe to AXI-Lite adaptor for Xilinx UltraScale+ series FPGAs
+
+filesets:
+  if:
+    depend:
+      - ">=hasunosora:infra:include:0.1a0"
+      - "hasunosora:lib:hs_xus_pcie_common:0.1a0"
+    files:
+      - if/hsx1_cq_if.sv
+      - if/hsx1_cc_req_if.sv
+      - if/hsx1_memop_if.sv
+    file_type: systemVerilogSource
+  rtl:
+    depend:
+      - ">=hasunosora:infra:include:0.1a0"
+      - ">=hasunosora:infra:typedefs_pkg:0.1a0"
+      - ">=hasunosora:bus:amba_axilite:0.1a0"
+      - ">=hasunosora:bus:amba_axis:0.1a0"
+      - ">=hasunosora:unit:dff_ce_sclr:0.1a0"
+      - ">=hasunosora:unit:dff_noreset_ce:0.1a0"
+      - ">=hasunosora:unit:dff_ce:0.1a0"
+      - ">=hasunosora:dpath:skid_buffer:0.1a0"
+      - ">=hasunosora:fifo:sfifo:0.1a0"
+      - "hasunosora:lib:hs_xus_pcie_common:0.1a0"
+    files:
+      - rtl/generator/hsx1_axil_addr_gen.sv
+      - rtl/adaptor/hsx1_cq_adaptor.sv
+      - rtl/adaptor/hsx1_cc_adaptor.sv
+      - rtl/adaptor/hsx1_memop_axil_adaptor.sv
+      - rtl/translator/hsx1_req_memop_trans.sv
+      - rtl/asymmetic/hsx1_asymm_buf_src_gt_dst.sv
+      - rtl/asymmetic/hsx1_asymm_buf_src_lt_dst.sv
+      - rtl/hsx1_top.sv
+      - rtl/hsx1_xus_pcie_axil.sv
+    file_type: systemVerilogSource
+  cocotb:
+    files:
+      - tb/cocotb/hsx1_wrapper_test.py : {file_type: user, copyto: .}
+  sim_script:
+    files:
+      - tb/script/xrun.tcl
+    file_type: tclSource
+
+targets:
+  default: &default
+    filesets:
+      - if
+      - rtl
+  sim: 
+    <<: *default
+    filesets_append:
+      - cocotb
+      - sim_script
+    default_tool: xcelium
+    toplevel: hsx1_xus_pcie_axil
+    tools: 
+      xcelium:
+        xrun_options:
+          - -64bit
+          - -sv
+          - -access +rwc -accessreg +rwc
+          - -debug -classlinedebug -linedebug -source_debug -plidebug -fsmdebug
+          - -ml_uvm -uvmlinedebug -uvmaccess
+          - +define+USE_DEFAULT_NETTYPE_WIRE
+          - -date -dumpstack -negdelay
+          - -lwdgen
+          - -delay_mode zero
+          - -sequdp_nba_delay
+          - -defparam hsx1_xus_pcie_axil.PCIE_AXIS_DATA_WIDTH=128
+          - -defparam hsx1_xus_pcie_axil.AXIL_DATA_WIDTH=32
+    description: Verification of this IP
+  synth: 
+    <<: *default
+    toplevel: hsx1_xus_pcie_axil
+    default_tool: vivado
+    description: Synthesis of this IP
+  

@@ -1,0 +1,23 @@
+# DVT project metadata
+.metadata
+dvt_cli_socket
+.build_config_dict
+.project
+*.ls
+build.config.xml
+
+# FuseSoC libraries
+fusesoc_libraries
+
+# Build output
+build
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swap
+
+# Log files
+*.log
+*.jou

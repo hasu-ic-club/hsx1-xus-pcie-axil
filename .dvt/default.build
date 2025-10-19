@@ -1,0 +1,9 @@
++dvt_init+xcelium.xrun -uvm
+common/pkg/*.sv
+proj/rtl/**/*.sv
+fusesoc_libraries/hasunosora-hdl-infra.git/proj/pkg/**/*.sv
+fusesoc_libraries/hasunosora-hdl-infra.git/proj/if/**/*.sv
+fusesoc_libraries/hasunosora-hdl-infra.git/proj/rtl/**/*.sv
++incdir+common/include
++incdir+fusesoc_libraries/hasunosora-hdl-infra.git/proj/include
+-top hsx1_xus_pcie_axil
