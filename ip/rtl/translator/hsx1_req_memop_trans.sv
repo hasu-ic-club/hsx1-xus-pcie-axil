@@ -255,6 +255,7 @@ always_ff @(posedge clk, negedge aresetn) begin : translate_fsm
                     tran_state               <= TRAN_STATE_IDLE;
                 end
             end
+            default: tran_state <= TRAN_STATE_IDLE; // Protect branch
         endcase
     end
 end : translate_fsm

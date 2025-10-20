@@ -230,7 +230,10 @@ always_comb begin : addr_reg_ctrl
     end
 end : addr_reg_ctrl
 
+// Address output
+assign axi_ach_addr     = addr_gen_state ? addr_reg_next : addr_req_trun;
 
+// Address and length register
 hs_unit_dff_noreset_ce #(
     .DATA_TYPE(axil_addr_t)
 )
@@ -254,7 +257,6 @@ len_reg_dff_inst
 );
 
 // Output
-assign axi_ach_addr      = addr_reg_next;
 assign axi_ach_valid     = ach_valid;
 
 `GENERATE_START
